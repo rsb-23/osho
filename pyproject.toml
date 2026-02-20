@@ -1,0 +1,56 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "osho"
+dynamic = ["version"]
+description = "Python package and CLI for osho quotes"
+readme = "README.md"
+requires-python = ">=3.10, <4"
+license = { text = "MIT" }
+authors = [
+    { name = "Rishabh B", email = "null@example.com" }
+]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+]
+dependencies = ["click"]
+
+[project.scripts]
+osho = "osho.main:cli"
+
+[project.urls]
+Docs = "https://osho.readthedocs.io/"
+Repository = "https://github.com/rsb-23/osho"
+Issues = "https://github.com/rsb-23/osho/issues"
+Releases = "https://github.com/rsb-23/osho/releases"
+
+[tool.hatch.version]
+path = "osho/__about__.py"
+[tool.hatch.build.targets.wheel]
+packages = ["osho"]
+
+[tool.black]
+target-version = ["py311", "py312", "py313", "py314"]
+line-length = 120
+skip-magic-trailing-comma = true
+
+[tool.flake8]
+max-line-length = 120
+ignore = ["E203", "E501", "W503"]
+exclude = [".git", "__pycache__", ".venv"]
+per-file-ignores = ["*/__init__.py: F401"]
+
+[tool.isort]
+profile = "black"
+line_length = 120
+multi_line_output = 3
+split_on_trailing_comma = false
