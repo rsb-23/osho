@@ -1,7 +1,8 @@
 import click
 
 from osho.__about__ import BANNER, __version__
-from osho.books import get_books
+from osho.books import show_books
+from osho.info import show_intro
 
 
 @click.group(help=BANNER)
@@ -12,9 +13,15 @@ def cli():
 
 
 @cli.command()
+def bio():
+    """shows his intro"""
+    show_intro()
+
+
+@cli.command()
 def books():
-    all_books = get_books()
-    click.echo(all_books)
+    """Books written by Osho"""
+    show_books()
 
 
 if __name__ == "__main__":
