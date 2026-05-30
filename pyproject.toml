@@ -1,5 +1,5 @@
 [build-system]
-requires = ["hatchling"]
+requires = ["hatchling", "hatch-vcs"]
 build-backend = "hatchling.build"
 
 [project]
@@ -34,7 +34,7 @@ Issues = "https://github.com/rsb-23/osho/issues"
 Releases = "https://github.com/rsb-23/osho/releases"
 
 [tool.hatch.version]
-path = "osho/__about__.py"
+source = "vcs"
 [tool.hatch.build.targets.wheel]
 packages = ["osho"]
 
